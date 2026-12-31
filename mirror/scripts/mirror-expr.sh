@@ -80,8 +80,8 @@ fi
 
 gh api -X PATCH "repos/${TGT}" \
   -f description="Full offline mirror/archive of ${UP}: Git refs, issues/PR metadata, attachments, wiki and checksums." \
-  -f default_branch="$BRANCH" >/dev/null 2>&1 || \
-  warn "更新目标描述/默认分支失败，可能是权限或 API 限制"
+  -f default_branch="$BRANCH" >"${LOGDIR}/repo-settings-${RUN_TS}.log" 2>&1 || \
+  warn "更新目标描述/默认分支失败，详见 ${LOGDIR}/repo-settings-${RUN_TS}.log"
 
 gh api -X PUT "repos/${TGT}/topics" --input - <<'JSON' >/dev/null 2>&1 || warn "更新 topics 失败"
 {"names":["go","golang","expression","parser","evaluator","mirror","archive"]}
@@ -155,8 +155,9 @@ if git -C "$WORK" remote get-url target >/dev/null 2>&1; then
 else
   git -C "$WORK" remote add target "$TGT_URL"
 fi
-git -C "$WORK" fetch --no-prune upstream '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*' 2>&1 | tail -5 || true
-git -C "$WORK" fetch --no-prune target '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*' 2>&1 | tail -5 || true
+# 普通 fetch 只更新 remote-tracking，不能在当前分支上显式更新本地 master。
+git -C "$WORK" fetch --no-prune upstream 2>&1 | tail -5 || true
+git -C "$WORK" fetch --no-prune target 2>&1 | tail -5 || true
 
 if ! git -C "$WORK" rev-parse --verify "refs/heads/${BRANCH}" >/dev/null 2>&1; then
   git -C "$WORK" checkout -b "$BRANCH" "target/${BRANCH}" 2>/dev/null || \
@@ -287,7 +288,7 @@ pathlib.Path(sys.argv[1]).write_text(json.dumps({"error": pathlib.Path(sys.argv[
 PY
 fi
 if gh api graphql \
-  -f query='query($owner:String!,$name:String!){repository(owner:$owner,name:$name){projectsV2(first:100){nodes{id number title url state}}}}' \
+  -f query='query($owner:String!,$name:String!){repository(owner:$owner,name:$name){projectsV2(first:100){nodes{id number title url closed isArchived}}}}' \
   -f owner="${UP_OWNER}" -f name="${UP_REPO}" \
   > "${META}/metadata/projects-v2-graphql.json" 2>"${PROJECT_LOG}.graphql.err"; then
   :
@@ -365,10 +366,11 @@ log "创建/复用归档 Release：${RELEASE_TAG}"
 NOTES="${LOGDIR}/release-notes-${RUN_TS}.md"
 python3 - "$NOTES" "$UP" "$TGT" "$RUN_TS" "$RELEASE_TAG" "$RUN_INFO" "$META" "$WIKI_STATUS" <<'PY'
 import json, pathlib, sys
-notes, up, tgt, ts, tag, info_p, wiki_p = sys.argv[1:8]
-info = json.loads(pathlib.Path(info_p).read_text()) if pathlib.Path(info_p).exists() else {}
-wiki = json.loads(pathlib.Path(wiki_p).read_text()) if pathlib.Path(wiki_p).exists() else {}
-meta_p = pathlib.Path(sys.argv[7])
+notes_s, up, tgt, ts, tag, info_s, meta_s, wiki_s = sys.argv[1:9]
+notes = pathlib.Path(notes_s)
+info_p, meta_p, wiki_p = pathlib.Path(info_s), pathlib.Path(meta_s), pathlib.Path(wiki_s)
+info = json.loads(info_p.read_text()) if info_p.exists() else {}
+wiki = json.loads(wiki_p.read_text()) if wiki_p.exists() else {}
 stats_p = meta_p / "STATS.json"
 stats = json.loads(stats_p.read_text()) if stats_p.exists() else {}
 att_p = meta_p / "attachments" / "attachment-summary.json"
@@ -440,8 +442,14 @@ upload_asset() {
   log "已上传：$name ($local_size bytes)"
 }
 
-for f in "$SOURCE"/*.tar.gz; do upload_asset "$f" || true; done
-for f in "$BUNDLE" "$META_TAR" "$LOGS_TAR" "$CHECKSUM"; do upload_asset "$f" || true; done
+# 历史轮次的源码包/归档也保留并上传；文件名均带时间戳，不覆盖旧资产。
+while IFS= read -r -d '' f; do
+  upload_asset "$f" || true
+done < <(find "$SOURCE" -maxdepth 1 -type f -name '*.tar.gz' -print0)
+while IFS= read -r -d '' f; do
+  upload_asset "$f" || true
+done < <(find "$ARCHIVE" -maxdepth 1 -type f \
+  \( -name '*.bundle' -o -name '*.tar.gz' -o -name 'SHA256SUMS-*.txt' \) -print0)
 
 # ---------------- 7. 校验、报告、最终提交 ----------------
 log "执行完整性校验"

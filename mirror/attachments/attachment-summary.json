@@ -1,0 +1,9 @@
+{
+  "upstream": "bufanyun/expr",
+  "source_binary_files": 1,
+  "urls_scanned": 167,
+  "remote_candidates": 3,
+  "remote_downloaded": 1,
+  "remote_failed": 2,
+  "manifest": "/home/user/expr-mirror-20270101/work/mirror/attachments/attachment-manifest.jsonl"
+}

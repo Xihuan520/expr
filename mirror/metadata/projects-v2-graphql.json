@@ -1,1 +1,1 @@
-{"errors":[{"path":["query","repository","projectsV2","nodes","state"],"extensions":{"code":"undefinedField","typeName":"ProjectV2","fieldName":"state"},"locations":[{"line":1,"column":121}],"message":"Field 'state' doesn't exist on type 'ProjectV2'"}]}
+{"errors":[{"path":["query","repository","projectsV2","nodes","isArchived"],"extensions":{"code":"undefinedField","typeName":"ProjectV2","fieldName":"isArchived"},"locations":[{"line":1,"column":128}],"message":"Field 'isArchived' doesn't exist on type 'ProjectV2'"}]}

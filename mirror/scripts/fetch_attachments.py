@@ -121,6 +121,7 @@ def load_seen(manifest: Path) -> set[str]:
 
 def scan_text_files(meta: Path, source: Path) -> dict[str, set[str]]:
     urls: dict[str, set[str]] = {}
+    meta_resolved = meta.resolve()
 
     def add_file(path: Path, source_name: str):
         try:
@@ -152,6 +153,11 @@ def scan_text_files(meta: Path, source: Path) -> dict[str, set[str]]:
         for path in source.rglob("*"):
             if not path.is_file() or ".git" in path.parts:
                 continue
+            try:
+                if path.resolve().is_relative_to(meta_resolved):
+                    continue
+            except ValueError:
+                pass
             if path.suffix.lower() in TEXT_EXT or path.suffix.lower() in {
                 ".md", ".markdown", ".txt", ".go", ".mod", ".sum", ".sh",
             }:
@@ -160,12 +166,19 @@ def scan_text_files(meta: Path, source: Path) -> dict[str, set[str]]:
     return urls
 
 
-def copy_binary_source_files(source: Path, local_out: Path, manifest: Path):
+def copy_binary_source_files(source: Path, meta: Path, local_out: Path, manifest: Path):
     local_out.mkdir(parents=True, exist_ok=True)
+    skip_roots = [meta.resolve(), local_out.resolve()]
     count = 0
     for path in source.rglob("*"):
         if not path.is_file() or ".git" in path.parts:
             continue
+        try:
+            resolved = path.resolve()
+            if any(resolved.is_relative_to(root) for root in skip_roots):
+                continue
+        except ValueError:
+            pass
         ext = path.suffix.lower()
         is_binary = False
         try:
@@ -256,7 +269,7 @@ def main():
     manifest = out / "attachment-manifest.jsonl"
 
     local_count = copy_binary_source_files(
-        source, out / "local-source-files", manifest
+        source, meta, out / "local-source-files", manifest
     )
     urls = scan_text_files(meta, source)
     seen = load_seen(manifest)
