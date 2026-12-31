@@ -1,0 +1,12 @@
+{
+  "checked_at_utc": "2026-12-31T17:54:00Z",
+  "url": "https://github.com/bufanyun/expr/projects",
+  "http_status": 200,
+  "html_file": "projects-web-browser.html",
+  "html_bytes": 139868,
+  "classic_projects_open": 0,
+  "classic_projects_closed": 0,
+  "visible_text_evidence": "Repository projects Open 0 ( 0 ) Closed 0 ( 0 )",
+  "conclusion": "公开 Projects 页面显示经典看板 Open=0、Closed=0，没有可迁移的经典项目卡片或列。",
+  "remaining_api_limit": "当前 gh token 缺少 read:project，REST /projects 与 GraphQL projectsV2 不能通过 API 读取；因此无法用认证 API 排除可能存在的 ProjectsV2 节点。未登录 HTML 仅能确认经典项目看板计数为 0。"
+}
