@@ -1,0 +1,9 @@
+{
+  "attempted_at": "2026-12-31T18:44:19Z",
+  "url": "https://travis-ci.org/muktihari/expr.svg?branch=master",
+  "method": "curl https://archive.org/wayback/available and web_fetch",
+  "ok": false,
+  "error": "Wayback availability endpoint timed out from cloud VM; web_fetch reported the site is unsupported.",
+  "interpretation": "The original Travis badge URL itself returns HTTP 404 and was preserved in attachments/remediation-assets. This is a third-party build badge, not a repository attachment or source file.",
+  "source_evidence": "mirror/attachments/remediation-assets/aeea0454ed6795ba.http404.svg"
+}
