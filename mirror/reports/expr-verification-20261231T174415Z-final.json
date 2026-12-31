@@ -1,0 +1,168 @@
+{
+  "generated_at_utc": "2026-12-31T17:50:22.078038+00:00",
+  "known_limitations": [
+    "GitHub 不支持把 Issue/PR 原生导入为目标仓库的新 Issue/PR；完整 JSON、评论、评审、文件、提交和补丁已离线归档。",
+    "首次附件扫描曾把生成的 mirror/ 目录递归复制到 local-source-files，产生 106 个重复 SVG（约 1.7MB）。这些文件按“不删除”原则保留在 Git 历史和工作区；修正后的扫描会跳过生成目录。",
+    "README 中旧 Travis CI 徽章地址当前返回 HTTP 404（外部 CI 服务/旧仓库路径失效），响应已保存在 attachments/remediation-assets/；Go Report Card 动态徽章已补取。上游没有 Release、Issue/PR 或附件文件。",
+    "Classic Projects REST 与 GraphQL ProjectsV2 均受当前 gh token 权限限制（缺少 read:project）；未完成授权前无法通过 API 确认/导出项目看板。未登录网页请求也被 GitHub 拒绝，因此该项属于明确的人工授权阻塞，不推断为“一定没有项目”。"
+  ],
+  "upstream": "bufanyun/expr",
+  "target": "Xihuan520/expr",
+  "run_ts": "20261231T174415Z",
+  "release_tag": "mirror-archive-20261231T174415Z",
+  "release_url": "https://github.com/Xihuan520/expr/releases/tag/mirror-archive-20261231T174415Z",
+  "work_head": "064edfa92a0174b3daa4acf31522d3a1d24b575d",
+  "counts": {
+    "local_refs": 12,
+    "target_refs": 14,
+    "heads": 2,
+    "tags": 10,
+    "pr_head_refs": 0,
+    "pr_merge_refs": 0,
+    "pr_branches": 0,
+    "source_archives": 10,
+    "release_assets": 31,
+    "metadata": {
+      "upstream": "bufanyun/expr",
+      "archived_at": "2026-12-31T17:44:37.910183+00:00",
+      "threads": 0,
+      "issues": 0,
+      "pulls": 0,
+      "failures": 0
+    },
+    "extra": {
+      "upstream": "bufanyun/expr",
+      "discussions": 0,
+      "discussion_comments": 0,
+      "actions_workflows": 0,
+      "actions_runs": 0,
+      "forks": 0,
+      "timeline_threads": 0,
+      "timeline_events": 0
+    },
+    "attachments": {
+      "upstream": "bufanyun/expr",
+      "source_binary_files": 1,
+      "urls_scanned": 167,
+      "remote_candidates": 3,
+      "remote_downloaded": 1,
+      "remote_failed": 2,
+      "manifest": "/home/user/expr-mirror-20270101/work/mirror/attachments/attachment-manifest.jsonl"
+    },
+    "attachments_remediation": {
+      "generated_at_utc": "2026-12-31T17:48:53.901657+00:00",
+      "original_summary": {
+        "upstream": "bufanyun/expr",
+        "source_binary_files": 1,
+        "urls_scanned": 167,
+        "remote_candidates": 3,
+        "remote_downloaded": 1,
+        "remote_failed": 2,
+        "manifest": "/home/user/expr-mirror-20270101/work/mirror/attachments/attachment-manifest.jsonl"
+      },
+      "remediation_records": [
+        {
+          "kind": "attachment-remediation",
+          "url": "https://goreportcard.com/badge/github.com/muktihari/expr",
+          "source": "README.md external badge",
+          "ok": true,
+          "status": 200,
+          "file": "attachments/remediation-assets/462f134d81e311db.svg",
+          "size": 1123,
+          "sha256": "866c4ee5dcd83727648c4bacb1c994ac8870058525db356d0921d5f84bd282ba",
+          "content_type": "image/svg+xml",
+          "error": null,
+          "classification": "downloaded"
+        },
+        {
+          "kind": "attachment-remediation",
+          "url": "https://travis-ci.org/muktihari/expr.svg?branch=master",
+          "source": "README.md external badge",
+          "ok": false,
+          "status": 404,
+          "file": "attachments/remediation-assets/aeea0454ed6795ba.http404.svg",
+          "size": 14,
+          "sha256": "affcf4c8d293c17fcb845deb7f4bb1aff6697426d75bf28a2bf7403067646673",
+          "content_type": "image/svg+xml",
+          "error": "HTTPError: 404 Not Found",
+          "classification": "upstream-external-resource-unavailable"
+        }
+      ],
+      "placeholder_false_positives": 1,
+      "additional_success": 1,
+      "external_unavailable": 1,
+      "real_source_attachments_missing": 0,
+      "note": "Upstream has no GitHub Releases, issue/PR attachments, or binary source attachments beyond the repository files. The only unavailable resource is the legacy Travis CI badge endpoint; its HTTP 404 response is preserved. The placeholder release URL is generated documentation text, not an asset."
+    },
+    "wiki": {
+      "probed": true,
+      "exists": false,
+      "refs": 0,
+      "note": "上游 Wiki 不存在或未开启（git ls-remote 失败）；错误已保存。",
+      "probe_error": "remote: Repository not found.\nfatal: repository 'https://github.com/bufanyun/expr.git.wiki/' not found\n"
+    }
+  },
+  "checks": [
+    {
+      "name": "all heads/tags/PR-mapped refs pushed",
+      "ok": true,
+      "detail": "expected=12 remote=14 missing=0 different=0 extra=0 intentional_archive_refs=1"
+    },
+    {
+      "name": "PR refs mapped to pr/* branches",
+      "ok": true,
+      "detail": "upstream_head=0 upstream_merge=0 target_pr_branches=0"
+    },
+    {
+      "name": "git fsck",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "work clone master HEAD",
+      "ok": true,
+      "detail": "064edfa92a0174b3daa4acf31522d3a1d24b575d"
+    },
+    {
+      "name": "issue/PR metadata archived",
+      "ok": true,
+      "detail": "{\"threads\": 0, \"issues\": 0, \"pulls\": 0, \"failures\": 0}"
+    },
+    {
+      "name": "git bundle verify",
+      "ok": true,
+      "detail": "3ea5e4687ea9d319aa5cfd9 refs/tags/v1.1.3\nfabd0844ede80e67b8a23538efe2a5a3ace0bfb3 refs/tags/v1.1.4\nee87e969b7c8a300b343da224a6006fe65f719a5 refs/tags/v1.1.5\n44759704815ca95b754cbaaece4c2ba0e68c6a17 refs/tags/v1.1.6\n44759704815ca95b754cbaaece4c2ba0e68c6a17 HEAD\nThe bundle records a complete history.\n"
+    },
+    {
+      "name": "tar.gz archives readable",
+      "ok": true,
+      "detail": "10 source + metadata"
+    },
+    {
+      "name": "SHA256SUMS verification",
+      "ok": true,
+      "detail": "SHA256SUMS-20261231T174415Z.txt; errors=0"
+    },
+    {
+      "name": "release assets uploaded and sized",
+      "ok": true,
+      "detail": "expected=14 remote=31 errors=0"
+    },
+    {
+      "name": "target repository exists and default branch",
+      "ok": true,
+      "detail": "default=master url=https://github.com/Xihuan520/expr"
+    },
+    {
+      "name": "wiki probe completed",
+      "ok": true,
+      "detail": "上游 Wiki 不存在或未开启（git ls-remote 失败）；错误已保存。"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "external badge/resource unavailable after remediation: original_failures=2, placeholder_false_positives=1, additional_success=1, external_unavailable=1; see attachment-manifest.jsonl and remediation summary"
+  ],
+  "ok": true,
+  "complete_without_warnings": false
+}

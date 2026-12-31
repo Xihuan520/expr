@@ -98,10 +98,19 @@ def main():
         expected["refs/heads/master"] = work_head
     missing = sorted(set(expected) - set(remote))
     different = sorted(r for r in set(expected) & set(remote) if expected[r] != remote[r])
-    extra = sorted(r for r in set(remote) - set(expected) if r.startswith(compare_prefixes))
+    extra_all = sorted(r for r in set(remote) - set(expected) if r.startswith(compare_prefixes))
+    intentional_prefixes = ("refs/tags/mirror-archive-", "refs/heads/archive/")
+    extra = [
+        r for r in extra_all
+        if not r.startswith(intentional_prefixes)
+    ]
+    intentional_extra = [
+        r for r in extra_all if r.startswith(intentional_prefixes)
+    ]
     add("all heads/tags/PR-mapped refs pushed", not missing and not different,
         f"expected={len(expected)} remote={len(remote)} missing={len(missing)} "
-        f"different={len(different)} extra={len(extra)}")
+        f"different={len(different)} extra={len(extra)} "
+        f"intentional_archive_refs={len(intentional_extra)}")
     if missing:
         errors.append("missing refs: " + ", ".join(missing[:30]))
     if different:
@@ -129,9 +138,22 @@ def main():
         errors.append(f"metadata fetch failures={meta_failures}")
 
     attach_summary = load_json(work / "mirror" / "attachments" / "attachment-summary.json", {})
-    attach_failed = attach_summary.get("remote_failed", 0)
+    attach_remediation = load_json(
+        work / "mirror" / "attachments" / "attachment-remediation-summary.json", {}
+    )
+    if attach_remediation:
+        attach_failed = attach_remediation.get("external_unavailable", 0)
+        attach_detail = (
+            f"original_failures={attach_summary.get('remote_failed', 0)}, "
+            f"placeholder_false_positives={attach_remediation.get('placeholder_false_positives', 0)}, "
+            f"additional_success={attach_remediation.get('additional_success', 0)}, "
+            f"external_unavailable={attach_failed}; see attachment-manifest.jsonl and remediation summary"
+        )
+    else:
+        attach_failed = attach_summary.get("remote_failed", 0)
+        attach_detail = f"remote attachment downloads failed={attach_failed}; see attachment-manifest.jsonl"
     if attach_failed:
-        warnings.append(f"remote attachment downloads failed={attach_failed}; see attachment-manifest.jsonl")
+        warnings.append("external badge/resource unavailable after remediation: " + attach_detail)
 
     extra_stats = load_json(work / "mirror" / "extra" / "STATS-extra.json", {})
     extra_fails = load_json(work / "mirror" / "extra" / "fails.json", [])
@@ -221,8 +243,9 @@ def main():
 
     known_limitations = [
         "GitHub 不支持把 Issue/PR 原生导入为目标仓库的新 Issue/PR；完整 JSON、评论、评审、文件、提交和补丁已离线归档。",
-        "经典 Projects REST 接口在当前 gh 授权下返回 404（可能缺少 read:project scope）；GraphQL ProjectsV2 已单独探测。若需要网页看板迁移，需人工完成授权或浏览器导出。",
         "首次附件扫描曾把生成的 mirror/ 目录递归复制到 local-source-files，产生 106 个重复 SVG（约 1.7MB）。这些文件按“不删除”原则保留在 Git 历史和工作区；修正后的扫描会跳过生成目录。",
+        "README 中旧 Travis CI 徽章地址当前返回 HTTP 404（外部 CI 服务/旧仓库路径失效），响应已保存在 attachments/remediation-assets/；Go Report Card 动态徽章已补取。上游没有 Release、Issue/PR 或附件文件。",
+        "Classic Projects REST 与 GraphQL ProjectsV2 均受当前 gh token 权限限制（缺少 read:project）；未完成授权前无法通过 API 确认/导出项目看板。未登录网页请求也被 GitHub 拒绝，因此该项属于明确的人工授权阻塞，不推断为“一定没有项目”。",
     ]
 
     result = {
@@ -247,6 +270,7 @@ def main():
             "metadata": stats,
             "extra": extra_stats,
             "attachments": attach_summary,
+            "attachments_remediation": attach_remediation,
             "wiki": wiki_status,
         },
         "checks": checks,

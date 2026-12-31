@@ -45,6 +45,11 @@ KNOWN_HOSTS = {
     "githubusercontent.com",
     "camo.githubusercontent.com",
     "raw.githubusercontent.com",
+    "shields.io",
+    "img.shields.io",
+    "goreportcard.com",
+    "travis-ci.org",
+    "api.travis-ci.org",
 }
 
 
@@ -138,7 +143,7 @@ def scan_text_files(meta: Path, source: Path) -> dict[str, set[str]]:
             # Markdown images can contain a trailing ) after the URL.
             if url.endswith(")") and url.count("(") < url.count(")"):
                 url = url[:-1]
-            if url.startswith("http"):
+            if url.startswith("http") and "{" not in url and "}" not in url:
                 urls.setdefault(url, set()).add(source_name)
 
     if meta.exists():

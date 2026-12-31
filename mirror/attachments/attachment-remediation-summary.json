@@ -1,0 +1,45 @@
+{
+  "generated_at_utc": "2026-12-31T17:48:53.901657+00:00",
+  "original_summary": {
+    "upstream": "bufanyun/expr",
+    "source_binary_files": 1,
+    "urls_scanned": 167,
+    "remote_candidates": 3,
+    "remote_downloaded": 1,
+    "remote_failed": 2,
+    "manifest": "/home/user/expr-mirror-20270101/work/mirror/attachments/attachment-manifest.jsonl"
+  },
+  "remediation_records": [
+    {
+      "kind": "attachment-remediation",
+      "url": "https://goreportcard.com/badge/github.com/muktihari/expr",
+      "source": "README.md external badge",
+      "ok": true,
+      "status": 200,
+      "file": "attachments/remediation-assets/462f134d81e311db.svg",
+      "size": 1123,
+      "sha256": "866c4ee5dcd83727648c4bacb1c994ac8870058525db356d0921d5f84bd282ba",
+      "content_type": "image/svg+xml",
+      "error": null,
+      "classification": "downloaded"
+    },
+    {
+      "kind": "attachment-remediation",
+      "url": "https://travis-ci.org/muktihari/expr.svg?branch=master",
+      "source": "README.md external badge",
+      "ok": false,
+      "status": 404,
+      "file": "attachments/remediation-assets/aeea0454ed6795ba.http404.svg",
+      "size": 14,
+      "sha256": "affcf4c8d293c17fcb845deb7f4bb1aff6697426d75bf28a2bf7403067646673",
+      "content_type": "image/svg+xml",
+      "error": "HTTPError: 404 Not Found",
+      "classification": "upstream-external-resource-unavailable"
+    }
+  ],
+  "placeholder_false_positives": 1,
+  "additional_success": 1,
+  "external_unavailable": 1,
+  "real_source_attachments_missing": 0,
+  "note": "Upstream has no GitHub Releases, issue/PR attachments, or binary source attachments beyond the repository files. The only unavailable resource is the legacy Travis CI badge endpoint; its HTTP 404 response is preserved. The placeholder release URL is generated documentation text, not an asset."
+}
