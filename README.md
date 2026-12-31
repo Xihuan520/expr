@@ -1,3 +1,6 @@
+<!-- EXPR-MIRROR-BANNER -->
+> **镜像归档说明（Xihuan520）**：本仓库是 `bufanyun/expr` 的只读完整镜像，包含 Git 分支/标签、元数据、附件证据、离线源码、Git bundle 与校验文件。归档 Release：<https://github.com/Xihuan520/expr/releases/tag/mirror-archive-20261231T174415Z>；详细报告见 [`mirror/FINAL-REPORT.md`](mirror/FINAL-REPORT.md)。原始 README 内容如下。
+
 ![expr](./icon.svg)
 
 [![expr](https://img.shields.io/badge/go-reference-blue.svg?style=flat)](https://pkg.go.dev/github.com/muktihari/expr)

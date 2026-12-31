@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-31T17:50:22.078038+00:00",
+  "generated_at_utc": "2026-12-31T17:51:13.274108+00:00",
   "known_limitations": [
     "GitHub 不支持把 Issue/PR 原生导入为目标仓库的新 Issue/PR；完整 JSON、评论、评审、文件、提交和补丁已离线归档。",
     "首次附件扫描曾把生成的 mirror/ 目录递归复制到 local-source-files，产生 106 个重复 SVG（约 1.7MB）。这些文件按“不删除”原则保留在 Git 历史和工作区；修正后的扫描会跳过生成目录。",
@@ -11,7 +11,7 @@
   "run_ts": "20261231T174415Z",
   "release_tag": "mirror-archive-20261231T174415Z",
   "release_url": "https://github.com/Xihuan520/expr/releases/tag/mirror-archive-20261231T174415Z",
-  "work_head": "064edfa92a0174b3daa4acf31522d3a1d24b575d",
+  "work_head": "6ed6363057aea2bd844943b172de501e589d93e9",
   "counts": {
     "local_refs": 12,
     "target_refs": 14,
@@ -21,7 +21,7 @@
     "pr_merge_refs": 0,
     "pr_branches": 0,
     "source_archives": 10,
-    "release_assets": 31,
+    "release_assets": 38,
     "metadata": {
       "upstream": "bufanyun/expr",
       "archived_at": "2026-12-31T17:44:37.910183+00:00",
@@ -121,7 +121,7 @@
     {
       "name": "work clone master HEAD",
       "ok": true,
-      "detail": "064edfa92a0174b3daa4acf31522d3a1d24b575d"
+      "detail": "6ed6363057aea2bd844943b172de501e589d93e9"
     },
     {
       "name": "issue/PR metadata archived",
@@ -146,7 +146,7 @@
     {
       "name": "release assets uploaded and sized",
       "ok": true,
-      "detail": "expected=14 remote=31 errors=0"
+      "detail": "expected=14 remote=38 errors=0"
     },
     {
       "name": "target repository exists and default branch",

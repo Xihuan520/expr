@@ -44,10 +44,11 @@ cp -f "${D}/verification-${RUN}.md" "${META}/reports/expr-verification-${RUN}-fi
 cp -f "${D}/verification-${RUN}.json" "${META}/reports/expr-verification-${RUN}-final.json"
 cp -f "${D}/verification-${RUN}.md" "${META}/FINAL-REPORT.md"
 
-python3 - "$WORK" "$RUN" "$FINAL_TS" <<'PY'
+python3 - "$WORK" "$RUN" "$FINAL_TS" "$RELEASE_TAG" <<'PY'
 from pathlib import Path
 import sys
-work, run, final_ts = map(Path, sys.argv[1:4])
+work_s, run, final_ts, release_tag = sys.argv[1:5]
+work = Path(work_s)
 report = (work / "mirror/reports" / f"expr-verification-{run}-final.md").read_text(encoding="utf-8")
 append_path = work / "mirror" / f"FINAL-APPEND-{final_ts}.md"
 append_path.write_text(f"""# 最终补全说明（{final_ts}）
@@ -74,7 +75,7 @@ if readme.exists():
     banner_marker = "<!-- EXPR-MIRROR-BANNER -->"
     if banner_marker not in text:
         banner = f"""{banner_marker}
-> **镜像归档说明（Xihuan520）**：本仓库是 `bufanyun/expr` 的只读完整镜像，包含 Git 分支/标签、元数据、附件证据、离线源码、Git bundle 与校验文件。归档 Release：<https://github.com/Xihuan520/expr/releases/tag/{RELEASE_TAG}>；详细报告见 [`mirror/FINAL-REPORT.md`](mirror/FINAL-REPORT.md)。原始 README 内容如下。
+> **镜像归档说明（Xihuan520）**：本仓库是 `bufanyun/expr` 的只读完整镜像，包含 Git 分支/标签、元数据、附件证据、离线源码、Git bundle 与校验文件。归档 Release：<https://github.com/Xihuan520/expr/releases/tag/{release_tag}>；详细报告见 [`mirror/FINAL-REPORT.md`](mirror/FINAL-REPORT.md)。原始 README 内容如下。
 
 """
         readme.write_text(banner + text, encoding="utf-8")

@@ -3,7 +3,7 @@
 - 上游：https://github.com/bufanyun/expr
 - 目标：https://github.com/Xihuan520/expr
 - Release：https://github.com/Xihuan520/expr/releases/tag/mirror-archive-20261231T174415Z
-- 工作区 HEAD：`064edfa92a0174b3daa4acf31522d3a1d24b575d`
+- 工作区 HEAD：`6ed6363057aea2bd844943b172de501e589d93e9`
 - 结论：**通过**；警告 1 项。
 
 ## 计数
@@ -16,14 +16,14 @@
 - pr_merge_refs: 0
 - pr_branches: 0
 - source_archives: 10
-- release_assets: 31
+- release_assets: 38
 
 ## 检查项
 
 - ✅ all heads/tags/PR-mapped refs pushed：expected=12 remote=14 missing=0 different=0 extra=0 intentional_archive_refs=1
 - ✅ PR refs mapped to pr/* branches：upstream_head=0 upstream_merge=0 target_pr_branches=0
 - ✅ git fsck：ok
-- ✅ work clone master HEAD：064edfa92a0174b3daa4acf31522d3a1d24b575d
+- ✅ work clone master HEAD：6ed6363057aea2bd844943b172de501e589d93e9
 - ✅ issue/PR metadata archived：{"threads": 0, "issues": 0, "pulls": 0, "failures": 0}
 - ✅ git bundle verify：3ea5e4687ea9d319aa5cfd9 refs/tags/v1.1.3
 fabd0844ede80e67b8a23538efe2a5a3ace0bfb3 refs/tags/v1.1.4
@@ -34,7 +34,7 @@ The bundle records a complete history.
 
 - ✅ tar.gz archives readable：10 source + metadata
 - ✅ SHA256SUMS verification：SHA256SUMS-20261231T174415Z.txt; errors=0
-- ✅ release assets uploaded and sized：expected=14 remote=31 errors=0
+- ✅ release assets uploaded and sized：expected=14 remote=38 errors=0
 - ✅ target repository exists and default branch：default=master url=https://github.com/Xihuan520/expr
 - ✅ wiki probe completed：上游 Wiki 不存在或未开启（git ls-remote 失败）；错误已保存。
 
