@@ -1,0 +1,16 @@
+{
+  "run_ts": "20261231T173908Z",
+  "upstream": "bufanyun/expr",
+  "target": "Xihuan520/expr",
+  "source_heads_including_pr_mappings": 2,
+  "tags": 10,
+  "pull_heads": 0,
+  "pull_merges": 0,
+  "stage_return_codes": {
+    "meta": 0,
+    "extra": 0,
+    "attachments": 1,
+    "docs": 0
+  },
+  "diverged_before_ff_merge": false
+}
