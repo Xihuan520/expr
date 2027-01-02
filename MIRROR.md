@@ -314,3 +314,31 @@ Projects 页面复核补充（2026-12-31T17:54Z）
 - 仍存在的 API 限制：当前 `gh` token 缺少 `read:project`，认证 REST/GraphQL 无法读取 ProjectsV2；公开 HTML 不能证明是否存在新版 ProjectsV2 节点。若后续授予 `read:project`，可运行 `gh api graphql` 补取并再次归档。
 
 原始 HTML 保存在 `mirror/metadata/projects-web-browser.html`，结构化结果见 `mirror/metadata/projects-web-summary.json`。
+
+
+<!-- EXPR-TEST-VERIFY-20270102T071848Z -->
+
+## 第二阶段：隔离环境功能完整性测试（2027-01-02）
+
+在云主机数据盘建立隔离环境（独立 GOROOT/GOPATH/GOCACHE，全部位于 `/home/user/expr-test-20270102`，不占系统盘），对镜像代码 commit `44759704815ca95b754cbaaece4c2ba0e68c6a17`（与上游 master/dev 一致）执行真实构建与测试：
+
+- Go 版本：1.13.15 / 1.14.15 / 1.15.15（上游 .travis 矩阵）+ 1.22.8 + 1.23.0
+- 每个版本：`go build ./...`、`go vet ./...`、`go test ./... -count=1`、`go test -race ./... -count=1`、覆盖率、10 目标交叉编译 —— **全部 PASS，0 失败**
+- 测试用例：91 个（含子测试与 Example），0 失败 0 跳过；`-race` 无数据竞争
+- 覆盖率：根包 `expr.go` 100%；`-coverpkg=./...` 全仓库 78.4%（boolean 72.5% / float 81.4% / integer 80.3%）。旧 Go 报 100% 是因为其 coverprofile 会排除无测试文件的子包，两种数字含义不同
+- 交叉编译：linux/amd64,386,arm64,arm · darwin/amd64,arm64 · windows/amd64,386 · freebsd/amd64 · js/wasm，10×5=50 次构建全 OK
+- 历史 tag：10 个上游 tag + 1 个归档 tag 逐个导出后 build+test 全部 PASS
+- 未改上游任何源码；子包缺测试属上游自身情况，如实记录，未为"跑通"去改代码
+
+测试报告：`mirror/reports/test/TEST-REPORT-20270102T071848Z.md`
+验证证据：`mirror/reports/verify-target-20270102/`（refs 对比、仓库属性、Release 资产清单、上游-目标文件级差异：201 处新增/1 处修改 README）
+
+## Projects 复核（2027-01-02）
+
+- 经典 Projects：公开 Web UI 返回 200，解析 `Open 0 / Closed 0`（当前 Projects 标签页即 ProjectsV2 界面），**该仓库无任何项目条目**
+- REST `repos/bufanyun/expr/projects`：404（token 缺 `read:project` 时 GitHub 一律返回 404，不能作为结论依据）
+- GraphQL `projectsV2`：`INSUFFICIENT_SCOPES`，需要 `read:project`；当前 scopes = `delete_repo, gist, read:org, repo, workflow`
+- 结论：**ProjectsV2 的 API 级核验仍为人工授权阻塞**，需仓库所有者完成一次 `gh auth refresh -s read:project` 设备授权后补取
+
+证据：`mirror/reports/projects-archive-20270102/`（`projects-archive-20270102.json`、`projects-probe.log`、`projects-page-20270102.html`）
+归档资产（Release `mirror-archive-20261231T174415Z` 追加，不覆盖旧资产）：`expr-test-evidence-20270102T071848Z.tar.gz`、`expr-test-report-20270102T071848Z.md`、`expr-target-verification-20270102T071848Z.tar.gz`、`projects-archive-20270102T071848Z.json`、`projects-probe-20270102T071848Z.log`、`SHA256SUMS-test-20270102T071848Z.txt`

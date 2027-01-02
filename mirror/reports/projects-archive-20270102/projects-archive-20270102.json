@@ -1,0 +1,45 @@
+{
+  "generated_utc": "2027-01-02T07:10:13.889155Z",
+  "repo": "bufanyun/expr",
+  "owner_type": "User",
+  "auth_scopes": [
+    "delete_repo",
+    "gist",
+    "read:org",
+    "repo",
+    "workflow"
+  ],
+  "classic_projects_rest": {
+    "endpoint": "/repos/bufanyun/expr/projects",
+    "http_status": 404,
+    "note": "token 缺 read:project 时 GitHub 对 classic projects 返回 404（无法区分无项目/无权限），故以 Web UI 为准"
+  },
+  "projects_v2_graphql": {
+    "result": "INSUFFICIENT_SCOPES",
+    "required_scope": "read:project",
+    "status": "BLOCKED_EXTERNAL"
+  },
+  "repo_api": {
+    "has_projects": true,
+    "has_issues": false,
+    "has_wiki": true,
+    "has_discussions": false,
+    "open_issues_count": 0,
+    "projects_url": null
+  },
+  "web_ui": {
+    "url": "https://github.com/bufanyun/expr/projects",
+    "http_status": 200,
+    "extracted_counts": {
+      "open": 0,
+      "closed": 0
+    },
+    "raw_markers": [
+      "Open 0",
+      "Closed 0"
+    ],
+    "file": "projects-page-2.html",
+    "note": "当前 GitHub Projects 标签页即 ProjectsV2 UI，Open/Closed 均为 0，说明该仓库无任何经典/新版 Projects 条目"
+  },
+  "conclusion": "经典 Projects：Web UI 0/0（已核验）；ProjectsV2：API 核验被 read:project scope 阻塞，Web UI 同步显示 0/0（旁证）。"
+}
